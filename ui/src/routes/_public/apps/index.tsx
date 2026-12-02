@@ -170,11 +170,13 @@ function AppsIndex() {
           <form onSubmit={handleAddressNavigate} className="flex min-w-0 flex-1 items-center gap-2">
             <div className="flex min-w-0 flex-1 items-center overflow-hidden rounded-md border-2 border-outset border-border-strong bg-card shadow-sm transition-shadow duration-200 ease-out focus-within:shadow-md">
               <Tooltip>
-                <TooltipTrigger asChild>
-                  <span className="flex h-full shrink-0 items-center border-r-2 border-border-strong bg-muted px-3 text-2xs font-bold font-mono text-muted-foreground select-none">
-                    bos://
-                  </span>
-                </TooltipTrigger>
+                <TooltipTrigger
+                  render={
+                    <span className="flex h-full shrink-0 items-center border-r-2 border-border-strong bg-muted px-3 text-2xs font-bold font-mono text-muted-foreground select-none">
+                      bos://
+                    </span>
+                  }
+                />
                 <TooltipContent side="bottom" className="max-w-xs">
                   <p className="text-xs">
                     Navigate to a published runtime by its canonical bos:// address. Format:{" "}

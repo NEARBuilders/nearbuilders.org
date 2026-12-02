@@ -9,9 +9,7 @@ describe("Tooltip", () => {
   it("mounts without an explicit TooltipProvider", () => {
     const { container } = render(
       <Tooltip>
-        <TooltipTrigger asChild>
-          <button type="button">Trigger</button>
-        </TooltipTrigger>
+        <TooltipTrigger render={<button type="button" />}>Trigger</TooltipTrigger>
         <TooltipContent>Helpful text</TooltipContent>
       </Tooltip>,
     );

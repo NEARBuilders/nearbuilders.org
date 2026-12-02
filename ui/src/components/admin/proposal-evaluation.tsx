@@ -86,13 +86,15 @@ export function EvaluationBadge({ evaluation }: { evaluation: ProposalEvaluation
   const Icon = verdict.icon;
   return (
     <Tooltip>
-      <TooltipTrigger asChild>
-        <Badge variant={verdict.variant} className="cursor-default">
-          <Icon />
-          {verdict.label}
-          {evaluation.score !== null && <span className="tabular-nums">{evaluation.score}</span>}
-        </Badge>
-      </TooltipTrigger>
+      <TooltipTrigger
+        render={
+          <Badge variant={verdict.variant} className="cursor-default">
+            <Icon />
+            {verdict.label}
+            {evaluation.score !== null && <span className="tabular-nums">{evaluation.score}</span>}
+          </Badge>
+        }
+      />
       <TooltipContent className="max-w-72 text-xs leading-relaxed">
         {evaluation.summary}
       </TooltipContent>
