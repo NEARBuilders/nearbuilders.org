@@ -29,6 +29,7 @@
   },
   "devDependencies": {
     "@effect/language-service": "^0.85.1",
+    "@hono/node-server": "2.1.5",
     "@module-federation/node": "catalog:",
     "@proj-airi/unplugin-drizzle-orm-migrations": "^0.1.4",
     "@rspack/cli": "catalog:",
@@ -39,6 +40,7 @@
     "drizzle-kit": "catalog:",
     "every-plugin": "catalog:",
     "everything-dev": "catalog:",
+    "hono": "4.13.14",
     "vite-tsconfig-paths": "^5.1.4",
     "vitest": "catalog:"
   },
