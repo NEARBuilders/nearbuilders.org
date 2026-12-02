@@ -92,15 +92,17 @@ export function CatalogListedBadge({
 
   return (
     <Tooltip>
-      <TooltipTrigger asChild>
-        {href ? (
-          <a href={href} target="_blank" rel="noopener noreferrer" className="shrink-0">
-            {badge}
-          </a>
-        ) : (
-          <span className="shrink-0">{badge}</span>
-        )}
-      </TooltipTrigger>
+      <TooltipTrigger
+        render={
+          href ? (
+            <a href={href} target="_blank" rel="noopener noreferrer" className="shrink-0">
+              {badge}
+            </a>
+          ) : (
+            <span className="shrink-0">{badge}</span>
+          )
+        }
+      />
       <TooltipContent className="max-w-64">{description}</TooltipContent>
     </Tooltip>
   );

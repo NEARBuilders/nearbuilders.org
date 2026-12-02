@@ -72,19 +72,21 @@ function ProposalPageLink({ proposal }: { proposal: ProposalRecord }) {
   if (proposal.pluginId === "builders") {
     return (
       <Tooltip>
-        <TooltipTrigger asChild>
-          <Button
-            asChild
-            size="icon-sm"
-            variant="ghost"
-            className="size-10 sm:size-8"
-            aria-label="Open builder page"
-          >
-            <Link to="/builders/$account" params={{ account: proposal.entityId }}>
-              <ArrowUpRight />
-            </Link>
-          </Button>
-        </TooltipTrigger>
+        <TooltipTrigger
+          render={
+            <Button
+              asChild
+              size="icon-sm"
+              variant="ghost"
+              className="size-10 sm:size-8"
+              aria-label="Open builder page"
+            >
+              <Link to="/builders/$account" params={{ account: proposal.entityId }}>
+                <ArrowUpRight />
+              </Link>
+            </Button>
+          }
+        />
         <TooltipContent side="bottom" sideOffset={8}>
           Open builder page
         </TooltipContent>
@@ -96,23 +98,25 @@ function ProposalPageLink({ proposal }: { proposal: ProposalRecord }) {
     if (!slug) return null;
     return (
       <Tooltip>
-        <TooltipTrigger asChild>
-          <Button
-            asChild
-            size="icon-sm"
-            variant="ghost"
-            className="size-10 sm:size-8"
-            aria-label="Open project page"
-          >
-            <Link
-              to="/projects/$kind/$slug"
-              params={{ kind: getProjectKind(payload.kind), slug }}
-              search={{}}
+        <TooltipTrigger
+          render={
+            <Button
+              asChild
+              size="icon-sm"
+              variant="ghost"
+              className="size-10 sm:size-8"
+              aria-label="Open project page"
             >
-              <ArrowUpRight />
-            </Link>
-          </Button>
-        </TooltipTrigger>
+              <Link
+                to="/projects/$kind/$slug"
+                params={{ kind: getProjectKind(payload.kind), slug }}
+                search={{}}
+              >
+                <ArrowUpRight />
+              </Link>
+            </Button>
+          }
+        />
         <TooltipContent side="bottom" sideOffset={8}>
           Open project page
         </TooltipContent>
@@ -124,19 +128,21 @@ function ProposalPageLink({ proposal }: { proposal: ProposalRecord }) {
     if (!slug) return null;
     return (
       <Tooltip>
-        <TooltipTrigger asChild>
-          <Button
-            asChild
-            size="icon-sm"
-            variant="ghost"
-            className="size-10 sm:size-8"
-            aria-label="Open event page"
-          >
-            <Link to="/events/$slug" params={{ slug }}>
-              <ArrowUpRight />
-            </Link>
-          </Button>
-        </TooltipTrigger>
+        <TooltipTrigger
+          render={
+            <Button
+              asChild
+              size="icon-sm"
+              variant="ghost"
+              className="size-10 sm:size-8"
+              aria-label="Open event page"
+            >
+              <Link to="/events/$slug" params={{ slug }}>
+                <ArrowUpRight />
+              </Link>
+            </Button>
+          }
+        />
         <TooltipContent side="bottom" sideOffset={8}>
           Open event page
         </TooltipContent>

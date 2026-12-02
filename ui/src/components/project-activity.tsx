@@ -124,19 +124,21 @@ export function ProjectActivityAction({
   if (!eligibility.eligible) {
     return (
       <Tooltip>
-        <TooltipTrigger asChild>
-          <Button
-            type="button"
-            size="sm"
-            variant="outline"
-            aria-disabled="true"
-            aria-label={`Register Activity. ${eligibility.reason}`}
-            className="cursor-not-allowed opacity-50"
-          >
-            <Activity size={13} />
-            <span className="hidden sm:inline">Register Activity</span>
-          </Button>
-        </TooltipTrigger>
+        <TooltipTrigger
+          render={
+            <Button
+              type="button"
+              size="sm"
+              variant="outline"
+              aria-disabled="true"
+              aria-label={`Register Activity. ${eligibility.reason}`}
+              className="cursor-not-allowed opacity-50"
+            >
+              <Activity size={13} />
+              <span className="hidden sm:inline">Register Activity</span>
+            </Button>
+          }
+        />
         <TooltipContent>{eligibility.reason}</TooltipContent>
       </Tooltip>
     );

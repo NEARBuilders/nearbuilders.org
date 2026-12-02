@@ -161,34 +161,38 @@ export function ProjectDirectoryListRow({
       </div>
       <div className="flex shrink-0 items-center gap-1 rounded-lg bg-secondary px-1 py-0.5">
         <Tooltip>
-          <TooltipTrigger asChild>
-            <VoteButton
-              icon={<ThumbsUp size={13} strokeWidth={2.25} />}
-              onClick={onUpvote}
-              label="Upvote"
-              disabled={isUpvoting}
-              active={voteDirection === "up"}
-              activeColor="text-brand-accent"
-              size="compact"
-            />
-          </TooltipTrigger>
+          <TooltipTrigger
+            render={
+              <VoteButton
+                icon={<ThumbsUp size={13} strokeWidth={2.25} />}
+                onClick={onUpvote}
+                label="Upvote"
+                disabled={isUpvoting}
+                active={voteDirection === "up"}
+                activeColor="text-brand-accent"
+                size="compact"
+              />
+            }
+          />
           <TooltipContent>Endorse this entry</TooltipContent>
         </Tooltip>
         <span className="min-w-5 text-center text-2xs font-bold leading-none text-foreground">
           {project.upvoteCount}
         </span>
         <Tooltip>
-          <TooltipTrigger asChild>
-            <VoteButton
-              icon={<ThumbsDown size={13} strokeWidth={2.25} />}
-              onClick={onDownvote}
-              label="Downvote"
-              disabled={isDownvoting}
-              active={voteDirection === "down"}
-              activeColor="text-destructive"
-              size="compact"
-            />
-          </TooltipTrigger>
+          <TooltipTrigger
+            render={
+              <VoteButton
+                icon={<ThumbsDown size={13} strokeWidth={2.25} />}
+                onClick={onDownvote}
+                label="Downvote"
+                disabled={isDownvoting}
+                active={voteDirection === "down"}
+                activeColor="text-destructive"
+                size="compact"
+              />
+            }
+          />
           <TooltipContent>Remove your endorsement</TooltipContent>
         </Tooltip>
       </div>

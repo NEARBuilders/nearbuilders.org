@@ -495,32 +495,36 @@ function ProjectDetailPanel({
         <div className="mt-6 flex flex-wrap items-center gap-2">
           <div className="flex items-center gap-1 rounded-xl bg-secondary p-1">
             <Tooltip>
-              <TooltipTrigger asChild>
-                <VoteButton
-                  icon={<ThumbsUp size={17} strokeWidth={2.25} />}
-                  onClick={() => onVote("up")}
-                  label="Endorse this entry"
-                  disabled={!canParticipate || isUpvoting}
-                  active={voteDirection === "up"}
-                  activeColor="text-brand-accent"
-                />
-              </TooltipTrigger>
+              <TooltipTrigger
+                render={
+                  <VoteButton
+                    icon={<ThumbsUp size={17} strokeWidth={2.25} />}
+                    onClick={() => onVote("up")}
+                    label="Endorse this entry"
+                    disabled={!canParticipate || isUpvoting}
+                    active={voteDirection === "up"}
+                    activeColor="text-brand-accent"
+                  />
+                }
+              />
               <TooltipContent>Endorse this entry</TooltipContent>
             </Tooltip>
             <span className="min-w-7 text-center text-sm font-bold tabular-nums text-foreground">
               {voteCountAvailable ? project.upvoteCount : "—"}
             </span>
             <Tooltip>
-              <TooltipTrigger asChild>
-                <VoteButton
-                  icon={<ThumbsDown size={17} strokeWidth={2.25} />}
-                  onClick={() => onVote("down")}
-                  label="Remove your endorsement"
-                  disabled={!canParticipate || isDownvoting}
-                  active={voteDirection === "down"}
-                  activeColor="text-destructive"
-                />
-              </TooltipTrigger>
+              <TooltipTrigger
+                render={
+                  <VoteButton
+                    icon={<ThumbsDown size={17} strokeWidth={2.25} />}
+                    onClick={() => onVote("down")}
+                    label="Remove your endorsement"
+                    disabled={!canParticipate || isDownvoting}
+                    active={voteDirection === "down"}
+                    activeColor="text-destructive"
+                  />
+                }
+              />
               <TooltipContent>Remove your endorsement</TooltipContent>
             </Tooltip>
           </div>

@@ -172,13 +172,15 @@ export function XNominationTable({
               Review
             </Button>
             <Tooltip>
-              <TooltipTrigger asChild>
-                <Button asChild size="icon-sm" variant="ghost" aria-label="Open source post on X">
-                  <a href={row.original.sourcePostUrl} target="_blank" rel="noreferrer">
-                    <ExternalLink />
-                  </a>
-                </Button>
-              </TooltipTrigger>
+              <TooltipTrigger
+                render={
+                  <Button asChild size="icon-sm" variant="ghost" aria-label="Open source post on X">
+                    <a href={row.original.sourcePostUrl} target="_blank" rel="noreferrer">
+                      <ExternalLink />
+                    </a>
+                  </Button>
+                }
+              />
               <TooltipContent side="bottom">Open source post</TooltipContent>
             </Tooltip>
           </div>

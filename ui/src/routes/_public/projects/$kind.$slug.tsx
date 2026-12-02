@@ -340,34 +340,38 @@ function ProjectDetailPage() {
             {/* vote widget */}
             <div className="inline-flex items-center gap-0.5 rounded-xl border border-border bg-card px-1 py-0.5">
               <Tooltip>
-                <TooltipTrigger asChild>
-                  <VoteButton
-                    size="compact"
-                    icon={<ThumbsUp size={18} strokeWidth={2.25} />}
-                    onClick={() => runVote("up")}
-                    label="Upvote"
-                    disabled={!canParticipate || upvoteMutation.isPending}
-                    active={voteDirection === "up"}
-                    activeColor="text-brand-accent"
-                  />
-                </TooltipTrigger>
+                <TooltipTrigger
+                  render={
+                    <VoteButton
+                      size="compact"
+                      icon={<ThumbsUp size={18} strokeWidth={2.25} />}
+                      onClick={() => runVote("up")}
+                      label="Upvote"
+                      disabled={!canParticipate || upvoteMutation.isPending}
+                      active={voteDirection === "up"}
+                      activeColor="text-brand-accent"
+                    />
+                  }
+                />
                 <TooltipContent>Endorse this entry</TooltipContent>
               </Tooltip>
               <span className="min-w-5 text-center text-13 font-bold text-foreground">
                 {voteCountAvailable ? voteCount : "—"}
               </span>
               <Tooltip>
-                <TooltipTrigger asChild>
-                  <VoteButton
-                    size="compact"
-                    icon={<ThumbsDown size={18} strokeWidth={2.25} />}
-                    onClick={() => runVote("down")}
-                    label="Downvote"
-                    disabled={!canParticipate || downvoteMutation.isPending}
-                    active={voteDirection === "down"}
-                    activeColor="text-destructive"
-                  />
-                </TooltipTrigger>
+                <TooltipTrigger
+                  render={
+                    <VoteButton
+                      size="compact"
+                      icon={<ThumbsDown size={18} strokeWidth={2.25} />}
+                      onClick={() => runVote("down")}
+                      label="Downvote"
+                      disabled={!canParticipate || downvoteMutation.isPending}
+                      active={voteDirection === "down"}
+                      activeColor="text-destructive"
+                    />
+                  }
+                />
                 <TooltipContent>Remove your endorsement</TooltipContent>
               </Tooltip>
             </div>

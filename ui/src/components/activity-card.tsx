@@ -71,34 +71,38 @@ export function ActivityCard({
     <div className="bg-card border border-border rounded-lg px-5 py-4 sm:px-6 sm:py-5 flex gap-4 hover:shadow-lg transition-shadow duration-200">
       <div className="flex flex-col items-center shrink-0 gap-0.5 pt-0.5">
         <Tooltip>
-          <TooltipTrigger asChild>
-            <VoteButton
-              icon={<ThumbsUp size={16} strokeWidth={2.25} />}
-              onClick={onUpvote}
-              label="Endorse"
-              disabled={isUpvoting}
-              active={hasUpvote}
-              activeColor="text-brand-accent"
-              size="compact"
-            />
-          </TooltipTrigger>
+          <TooltipTrigger
+            render={
+              <VoteButton
+                icon={<ThumbsUp size={16} strokeWidth={2.25} />}
+                onClick={onUpvote}
+                label="Endorse"
+                disabled={isUpvoting}
+                active={hasUpvote}
+                activeColor="text-brand-accent"
+                size="compact"
+              />
+            }
+          />
           <TooltipContent>Endorse this contribution</TooltipContent>
         </Tooltip>
         <span className="min-w-6 text-center text-xs font-bold leading-none text-foreground tabular-nums">
           {count}
         </span>
         <Tooltip>
-          <TooltipTrigger asChild>
-            <VoteButton
-              icon={<ThumbsDown size={16} strokeWidth={2.25} />}
-              onClick={onDownvote}
-              label="Remove endorsement"
-              disabled={isDownvoting}
-              active={false}
-              activeColor="text-destructive"
-              size="compact"
-            />
-          </TooltipTrigger>
+          <TooltipTrigger
+            render={
+              <VoteButton
+                icon={<ThumbsDown size={16} strokeWidth={2.25} />}
+                onClick={onDownvote}
+                label="Remove endorsement"
+                disabled={isDownvoting}
+                active={false}
+                activeColor="text-destructive"
+                size="compact"
+              />
+            }
+          />
           <TooltipContent>Remove your endorsement</TooltipContent>
         </Tooltip>
       </div>
